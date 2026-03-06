@@ -1,0 +1,416 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 2.5rem 1rem 3rem;
+}
+
+h1 {
+    color: #1d4ed8;
+    font-size: 2.4rem;
+    font-weight: 600;
+}
+
+header p {
+    color: #64748b;
+    margin-top: 0.5rem;
+    font-size: 1.05rem;
+}
+
+/* Lista filmów */
+.filmy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.film-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.5rem 1.25rem;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.18s ease;
+}
+
+.film-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.12);
+    transform: translateY(-2px);
+}
+
+.film-card h2 {
+    font-size: 1.32rem;
+    margin-bottom: 0.75rem;
+    color: #1e293b;
+}
+
+.film-action {
+    color: #3b82f6;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.film-card:hover .film-action {
+    color: #1d4ed8;
+}
+
+/* Sala kinowa */
+.sala-container {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.75rem 1rem;
+    max-width: 820px;
+    margin: 0 auto 2.5rem;
+    user-select: none;
+}
+
+.ekran {
+    width: 78%;
+    margin: 0 auto 2.25rem;
+    padding: 0.5rem;
+    background: #e2e8f0;
+    color: #64748b;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 4px;
+}
+
+.rzad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0.4rem 0;
+    gap: 6px;
+}
+
+.rzad-numer {
+    width: 80px;
+    text-align: right;
+    color: #64748b;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.miejsce {
+    width: 38px;
+    height: 38px;
+    border-radius: 5px;
+    background: #e2e8f0;
+    color: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.14s;
+    border: 1px solid #cbd5e1;
+}
+
+.miejsce.zajete {
+    background: #fee2e2;
+    color: #991b1b;
+    cursor: not-allowed;
+    border-color: #fecaca;
+}
+
+.miejsce input { display: none; }
+
+.miejsce:hover:not(.zajete):not(.selected) {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.miejsce.selected {
+    background: #3b82f6 !important;
+    color: white !important;
+    border-color: #2563eb !important;
+}
+
+.drag-select-active .miejsce:hover {
+    background: #60a5fa;
+}
+
+/* Formularz danych */
+.dane-klienta {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.75rem;
+    max-width: 820px;
+    margin: 0 auto 2.5rem;
+}
+
+.dane-klienta h2 {
+    color: #1d4ed8;
+    margin-bottom: 1.25rem;
+    font-size: 1.4rem;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 0.85rem;
+    margin: 0.5rem 0 1rem;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    color: #1e293b;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+button {
+    width: 100%;
+    padding: 1rem;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s;
+}
+
+button:hover { background: #2563eb; }
+
+.back-link {
+    display: block;
+    text-align: center;
+    color: #64748b;
+    text-decoration: none;
+    margin: 2rem 0;
+    font-size: 1rem;
+}
+
+.back-link:hover { color: #1d4ed8; }
+
+/* ────────────────────────────────────────────────
+   BILET – biało-niebieski, większe elementy na wydruku
+───────────────────────────────────────────────── */
+
+.bilecik-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: #f8fafc;
+}
+
+.bilecik {
+    width: 210mm;
+    max-width: 100%;
+    background: white;
+    color: #1e293b;
+    padding: 24mm 18mm;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.48;
+    border: 1px solid #e2e8f0;
+    box-sizing: border-box;
+}
+
+@media print {
+    .bilecik {
+        border: none !important;
+        padding: 22mm 16mm !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        font-size: 16px !important;
+    }
+
+    .bilecik h1 {
+        font-size: 36px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .bilecik-header {
+        font-size: 15px !important;
+        margin-bottom: 24px !important;
+    }
+
+    .bilecik-info > div {
+        font-size: 17px !important;
+        margin: 10px 0 !important;
+    }
+
+    .kod {
+        font-size: 22px !important;
+        padding: 6px 14px !important;
+        letter-spacing: 1.2px !important;
+    }
+
+    .bilecik-footer {
+        font-size: 15px !important;
+        margin-top: 32px !important;
+        padding-top: 16px !important;
+    }
+
+    .sala-miniatura {
+        margin: 32px 0 !important;
+    }
+
+    .mini-ekran {
+        height: 12px !important;
+        font-size: 10px !important;
+        line-height: 12px !important;
+    }
+
+    .mini-rzad {
+        gap: 4px !important;
+        margin: 5px 0 !important;
+    }
+
+    .mini-miejsce {
+        width: 12px !important;
+        height: 12px !important;
+        border-width: 1.5px !important;
+    }
+}
+
+/* ekrany – mniejsze niż na wydruku */
+.bilecik h1          { font-size: 28px; }
+.bilecik-header      { font-size: 13px; }
+.bilecik-info > div  { font-size: 15px; }
+.kod                 { font-size: 17px; }
+.mini-miejsce        { width: 9px; height: 9px; }
+
+.bilecik-header {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.bilecik-info > div {
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.kod {
+    font-family: monospace;
+    font-size: 17px;
+    font-weight: bold;
+    background: #eff6ff;
+    color: #1d4ed8;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.sala-miniatura {
+    margin: 24px 0;
+    padding: 12px 0;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.mini-ekran {
+    width: 70%;
+    margin: 0 auto 12px;
+    height: 8px;
+    background: #e2e8f0;
+    font-size: 8px;
+    text-align: center;
+    line-height: 8px;
+    border-radius: 2px;
+    color: #64748b;
+}
+
+.mini-rzad {
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    margin: 3px 0;
+}
+
+.mini-miejsce {
+    width: 9px;
+    height: 9px;
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    border-radius: 2px;
+}
+
+.mini-miejsce.zaznaczony {
+    background: #3b82f6;
+    border-color: #2563eb;
+}
+
+.bilecik-footer {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Przyciski */
+.buttons {
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.btn-print,
+.btn-back {
+    padding: 0.9rem 2.2rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    margin: 0 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-print {
+    background: #3b82f6;
+    color: white;
+    border: none;
+}
+
+.btn-back {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.btn-print:hover { background: #2563eb; }
+.btn-back:hover   { background: #cbd5e1; }
+
+/* Błąd */
+.error-container {
+    text-align: center;
+    padding: 5rem 1rem;
+    color: #1e293b;
+}
+
+.error-container h1 {
+    color: #ef4444;
+    margin-bottom: 1.2rem;
+}
